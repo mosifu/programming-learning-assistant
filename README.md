@@ -37,9 +37,9 @@
 ### 方式一：放进 Agent Skills 目录（推荐）
 
 ```bash
-git clone https://github.com/mosifu/programming-learning-assistant-skill.git
-# 目录名建议与 SKILL.md 中的 name 一致
-mv programming-learning-assistant-skill ~/.claude/skills/programming-learning-assistant
+# 直接克隆成与 SKILL.md 中 name 一致的目录名
+git clone https://github.com/mosifu/programming-learning-assistant.git \
+  ~/.claude/skills/programming-learning-assistant
 ```
 
 其他平台同理，把仓库内容放到该平台的 skills / 自定义技能目录，目录名使用 `programming-learning-assistant`。
@@ -70,19 +70,34 @@ mv programming-learning-assistant-skill ~/.claude/skills/programming-learning-as
 
 支持自动调用的平台会依据 `SKILL.md` 的描述判断是否启用；不确定时，直接在句子里加上「学习模式 / 讲解 / 分析源码」即可触发。
 
+## 示例
+
+`examples/` 是一组完整对照：同一个问题，教学模式下的回答长什么样，以及什么时候**不该**套教学结构。
+
+| 示例 | 场景 | 看点 |
+|---|---|---|
+| [01 阅读 TS Agent 主循环](examples/01-read-typescript-agent-loop.md) | 源码阅读 | 先定位再拆解、按执行顺序讲、不猜测未提供的实现 |
+| [02 Java 二叉树层序遍历](examples/02-java-binary-tree-bfs.md) | 算法刷题 | 接口与实现类、层边界的取法、复杂度与易错点 |
+| [03 Python 默认参数](examples/03-python-mutable-default.md) | 语言陷阱 | 名字绑定与对象身份、最小修正 |
+| [04 `as` 断言与运行时](examples/04-concept-assertion-vs-runtime.md) | 概念澄清 | 编译期约束与运行时行为的边界 |
+| [05 普通交付不启用](examples/05-boundary-not-triggered.md) | 触发边界 | 该简短时简短，才是 Skill 能长期开着的原因 |
+
 ## 目录结构
 
 ```text
 programming-learning-assistant/
 ├── SKILL.md                      # 核心：触发条件、教学原则、回答结构、准确性要求
-└── references/
-    ├── teaching-method.md        # 源码分层阅读法、复杂函数分析模板、流程图与知识收束
-    ├── typescript-guide.md       # 类型系统、泛型、条件类型、异步机制
-    ├── java-guide.md             # 面向对象、集合框架、泛型与类型擦除、二叉树题解
-    └── python-guide.md           # 类型注解、可变对象、迭代器与生成器、刷题规范
+├── examples/                     # 5 个示例对话：四类回答模板 + 一个触发边界案例
+├── references/
+│   ├── teaching-method.md        # 源码分层阅读法、复杂函数分析模板、流程图与知识收束
+│   ├── typescript-guide.md       # 类型系统、泛型、条件类型、异步机制
+│   ├── java-guide.md             # 面向对象、集合框架、泛型与类型擦除、二叉树题解
+│   └── python-guide.md           # 类型注解、可变对象、迭代器与生成器、刷题规范
+├── README.md
+└── LICENSE
 ```
 
-`SKILL.md` 是入口，`references/` 只在需要更细致的讲解方法时才被读取，避免一次性塞满上下文。
+`SKILL.md` 是入口，`references/` 只在需要更细致的讲解方法时才被读取，避免一次性塞满上下文；`examples/` 不进入上下文，仅供人和模型对照校准。
 
 ## 设计原则
 
